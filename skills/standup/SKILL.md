@@ -17,7 +17,8 @@ of questions at once. Collect all four answers before compiling the update:
 If the user has already supplied an answer, reuse it and ask only the next
 unanswered question. Do not invent answers or assume that an unanswered needs or
 blockers question means "None". If an answer is unclear, ask one clarification
-question and wait for the answer before continuing.
+question and wait for the answer before continuing. Avoid rewording answers unless
+there are obvious typos or grammar mistakes.
 
 Once all four answers are available, return only the following Markdown inside a
 fenced code block labeled `markdown`, so the Markdown is displayed literally and
