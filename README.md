@@ -102,3 +102,11 @@ For tools specific to this machine, use the gitignored `config/mise/config.local
 ```sh
 mise use --path ~/.config/mise/config.local.toml jq@latest
 ```
+
+The `use-local` task wraps `mise use --path ~/.config/mise/config.local.toml` and passes
+any flags through:
+
+```sh
+mise use-local jq@latest
+mise use-local --remove jq
+```
