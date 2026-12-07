@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# Offline standup formatter. Requires Bash 3.2+; no external commands
+set -eu
+
+if [[ $# -ne 0 ]]; then
+    if [[ $# -eq 1 && ( $1 == --help || $1 == -h ) ]]; then
+        printf '%s\n' \
+            'Usage: standup' \
+            'Answer four single-line prompts; copyable Markdown is written to stdout.' \
+            'Prompts go to stderr, so output can be redirected to a file.' \
+            'Set STANDUP_JIRA_PROJECTS to a space-separated list of project keys.' \
+            'Default: SAT RHEL OCPBUGS. Unknown projects remain unlinked.'
+        exit 0
+    fi
+    printf 'Usage: standup [--help]\n' >&2
+    exit 2
+fi
+
+projects=${STANDUP_JIRA_PROJECTS-'SAT RHEL OCPBUGS'}
+set -f # Treat the project list as words, never filename patterns.
+
+ask() {
+    local prompt=$1 default=${2-} answer
+    while :; do
+        printf '\n%s\n> ' "$prompt" >&2
+        if ! IFS= read -r answer; then
+            printf '\nStandup cancelled: all four answers are required.\n' >&2
+            exit 1
+        fi
+        if [[ $answer =~ [^[:space:]] ]]; then
+            REPLY=$answer
+            return
+        fi
+        if [[ -n $default ]]; then
+            REPLY=$default
+            return
+        fi
+        printf 'Please provide an answer (use "None" when appropriate).\n' >&2
+    done
+}
+
+link_issues() {
+    local text=$1 result='' token project configured allowed depth char
+    local url_re='^[[:alpha:]][[:alnum:]+.-]*:[^[:space:]<>]+'
+    local word_re='^[[:alnum:]_/-]+(\.[[:alnum:]_/-]+)*'
+    local key_re='^([A-Z][A-Z0-9_]*)-[0-9]+$'
+    while [[ -n $text ]]; do
+        if [[ $text =~ $url_re ]]; then
+            # Never rewrite URLs, including non-HTTP schemes.
+            token=${BASH_REMATCH[0]}
+        elif [[ ${text:0:1} == '[' || ( ${text:0:1} == '(' && $result == *']' ) ]]; then
+            # Preserve bracketed labels and parenthesized link destinations.
+            # A balanced group can also contain nested brackets/parentheses.
+            char=${text:0:1}
+            depth=0
+            token=''
+            while [[ -n $text ]]; do
+                token+=${text:0:1}
+                case ${text:0:1} in
+                    "$char") depth=$((depth + 1)) ;;
+                    ']') if [[ $char == '[' ]]; then depth=$((depth - 1)); fi ;;
+                    ')') if [[ $char == '(' ]]; then depth=$((depth - 1)); fi ;;
+                esac
+                text=${text:1}
+                if [[ $depth -eq 0 ]]; then break; fi
+            done
+            result+=$token
+            continue
+        elif [[ $text =~ $word_re ]]; then
+            token=${BASH_REMATCH[0]}
+            if [[ $token =~ $key_re ]]; then
+                project=${BASH_REMATCH[1]}
+                allowed=false
+                # An allowlist avoids guessing whether standards or versions are Jira keys.
+                for configured in $projects; do
+                    if [[ $configured == "$project" ]]; then allowed=true; break; fi
+                done
+                if [[ $allowed == true ]]; then
+                    result+="[$token](https://redhat.atlassian.net/browse/$token)"
+                    text=${text:${#token}}
+                    continue
+                fi
+            fi
+        else
+            token=${text:0:1}
+        fi
+        result+=$token
+        text=${text:${#token}}
+    done
+    REPLY=$result
+}
+
+ask 'Status - Are you on track or at risk? [On track]' 'On track'
+status=$REPLY
+ask "Today's focus - What are you working on today?"
+focus=$REPLY
+ask 'Needs - Do you need a review, decision, handoff, or help from someone? [None]' 'None'
+needs=$REPLY
+ask 'Blockers - Anything preventing progress? [None]' 'None'
+blockers=$REPLY
+
+# Normalize only explicit negative answers to the needs/blockers questions.
+case $needs in [Nn][Oo]|[Nn][Oo].|[Nn][Oo][Nn][Ee]|[Nn][Oo][Nn][Ee].) needs=None ;; esac
+case $blockers in [Nn][Oo]|[Nn][Oo].|[Nn][Oo][Nn][Ee]|[Nn][Oo][Nn][Ee].) blockers=None ;; esac
+
+link_issues "$status"; status=$REPLY
+link_issues "$focus"; focus=$REPLY
+link_issues "$needs"; needs=$REPLY
+link_issues "$blockers"; blockers=$REPLY
+printf '\n\n**Sprint goal/status:** %s\n**Today’s focus:** %s\n**Needs:** %s\n**Blockers:** %s\n' \
+    "$status" "$focus" "$needs" "$blockers"
