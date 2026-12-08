@@ -16,6 +16,7 @@
 "~/.config/tmux"    = "config/tmux"
 "~/.config/vim"     = "config/vim"
 "~/.agents/skills"  = "skills"
+"~/.pi/agent/extensions" = "pi/extensions"
 "~/.claude/skills/address"   = "skills/address"
 "~/.claude/skills/commit"    = "skills/commit"
 "~/.claude/skills/review-pr" = "skills/review-pr"

@@ -81,6 +81,7 @@ does not keep a backup.
 
 AI agent skills live in [skills/](skills/README.md) and are linked into `~/.claude/skills` and
 `~/.agents/skills` by the same command.
+Pi extensions live in [pi/](pi/README.md) and are linked into `~/.pi/agent/extensions`.
 
 For an offline, AI-free standup prompt, run `~/.dotfiles/bin/standup`. It asks
 four questions and prints copyable Markdown, with prompts on stderr so you can
