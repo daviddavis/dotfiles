@@ -79,20 +79,6 @@ to check them and `mise dot apply --dry-run` to preview changes. mise won't repl
 existing real file (e.g. a default `~/.zshrc`); move it aside or use `--force`, which
 does not keep a backup.
 
-AI agent skills live in [skills/](skills/README.md) and are linked into `~/.claude/skills` and
-`~/.agents/skills` by the same command.
-Pi extensions live in [pi/](pi/README.md) and are linked into `~/.pi/agent/extensions`.
-
-For an offline, AI-free standup prompt, run `~/.dotfiles/bin/standup`. It asks
-four questions and prints copyable Markdown, with prompts on stderr so you can
-redirect the result to a file. Answers are kept verbatim except explicit
-"no"/"none" needs and blockers become "None". A blank status defaults to
-"On track", and blank needs or blockers default to "None". A blank focus is retried.
-Jira linking defaults to `SAT`, `RHEL`, and `OCPBUGS`; set
-`STANDUP_JIRA_PROJECTS='SAT RHEL OCPBUGS MYPROJECT'` to extend the list.
-Unknown projects, URLs, Markdown links, and paths are left unchanged. No AI or
-network calls are used; the script does not interpret or correct your prose.
-
 To pull and apply later changes, run `~/.dotfiles/bin/update-dotfiles`.
 
 ### After bootstrap (all platforms)
