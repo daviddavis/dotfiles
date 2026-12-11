@@ -16,4 +16,7 @@ nvim --headless "+MasonUpdate" +qa
 
 git submodule init && git submodule update
 mise -C ~/.dotfiles dot apply
+
+mise upgrade
+
 echo "Dotfiles updated!"
