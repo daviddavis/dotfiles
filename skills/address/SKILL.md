@@ -6,6 +6,9 @@ user-invocable: true
 disable-model-invocation: true
 ---
 
+> **Scope:** these instructions apply only when the user explicitly invokes
+> `/address`. They are not general repository conventions.
+
 The user will provide a GitHub pull request URL of the form
 `https://github.com/<owner>/<repo>/pull/<number>`. If they have not provided
 one, ask for it before doing anything else.
@@ -107,8 +110,11 @@ one, ask for it before doing anything else.
 
 10. Commit and push following these rules:
     - Do not amend or force-push.
-    - Commit on the current branch, unless it is `main`. Never commit directly
-      to `main`; create a topic branch instead.
+    - Choose the branch with the same test the `commit` skill uses: a personal
+      repo (`origin` under `daviddavis/` with no `upstream` remote) takes the
+      current branch, `main` included; anything else, including a fork, never
+      takes a direct commit to `main` and needs a topic branch. PR work is
+      almost always the latter.
       - Follow the GitHub repository's branch naming conventions. Otherwise use
         a concise kebab-case name without a personal prefix.
     - Use a concise, high-level commit message. Avoid enumerating changes unless
