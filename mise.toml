@@ -15,13 +15,9 @@
 "~/.config/nvim"    = "config/nvim"
 "~/.config/tmux"    = "config/tmux"
 "~/.config/vim"     = "config/vim"
-"~/.agents/skills"  = "skills"
 "~/.pi/agent/extensions" = "pi/extensions"
-"~/.claude/skills/address"     = "skills/address"
-"~/.claude/skills/commit"      = "skills/commit"
-"~/.claude/skills/review-pr"   = "skills/review-pr"
-"~/.claude/skills/standup"     = "skills/standup"
-"~/.claude/skills/walkthrough" = "skills/walkthrough"
+"~/.agents/skills"  = { source = "skills", mode = "symlink-each", exclude = ["README.md"] }
+"~/.claude/skills"  = { source = "skills", mode = "symlink-each", exclude = ["README.md"] }
 
 [bootstrap.hooks]
 pre-dotfiles = "mkdir -p -m 700 ~/.ssh"

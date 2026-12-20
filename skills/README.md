@@ -31,17 +31,48 @@ should get their own top-level directories in the dotfiles repo alongside
 
 ## Installation
 
-These skills are linked into place by `mise dot apply` from the dotfiles root,
-via the `[dotfiles]` entries in [`mise.toml`](../mise.toml):
+`mise dot apply` from the dotfiles root links every file of every skill into
+each user-level skills directory that has a `symlink-each` entry in
+[`mise.toml`](../mise.toml):
 
-- `~/.agents/skills` links to the whole `skills/` directory, for Pi and other
-  agents that use that discovery path.
-- `~/.claude/skills/<name>` links to each skill individually, because Claude
-  Code reads only `~/.claude/skills/`, and that directory also holds `synced/`
-  and plugin skills.
+- `~/.agents/skills/`, the shared location read by Pi, Codex, and other
+  harnesses.
+- `~/.claude/skills/`, because Claude Code reads only its own directory.
 
-For one project only, link into that repository's `.claude/skills/` instead.
-Avoid `/import`: it copies the files, so the snapshot goes stale.
+For a harness with its own directory, add another entry. Anything else in these
+directories, such as project skills, is left alone.
+
+Edits to existing files show up next session. Rerun `mise dot apply` after
+adding, removing, or renaming a skill or a file inside one. Avoid tools that
+copy skills into place, such as Claude Code's `/import`: copies go stale.
+
+## Project Skills
+
+Keep a project's skills in the project, in a directory its harnesses read:
+`.agents/skills/<name>/` (Pi, Codex, and others) or `.claude/skills/<name>/`
+(Claude Code). To also use one everywhere:
+
+1. Link it into each user-level skills directory from
+   `~/.config/mise/config.local.toml`, which is untracked because checkout paths
+   vary by machine:
+
+   ```toml
+   [dotfiles]
+   "~/.agents/skills/deploy" = "~/code/myapp/.agents/skills/deploy"
+   "~/.claude/skills/deploy" = "~/code/myapp/.agents/skills/deploy"
+   ```
+
+2. Run `mise dot apply` from the dotfiles root.
+
+To remove one, unapply it before deleting its entries, which would otherwise
+leave the links behind:
+
+```sh
+mise dot unapply ~/.agents/skills/deploy ~/.claude/skills/deploy
+```
+
+Give project skills unique names, because harnesses disagree on which skill wins
+a clash.
 
 ## Adding A Skill
 
@@ -50,11 +81,7 @@ Avoid `/import`: it copies the files, so the snapshot goes stale.
 3. Give the skill a specific description that makes its intended use clear.
 4. Keep supporting scripts, references, and assets inside the skill directory.
 5. Avoid tool-specific behavior unless the skill explicitly targets that tool.
-6. Add a `~/.claude/skills/<skill-name>` entry to `mise.toml`, run
-   `mise dot apply`, and add a row to the [Skills](#skills) table.
-
-To update a skill, edit `SKILL.md` in place; symlinked installs pick it up next
-session. Renaming a skill directory means updating its `mise.toml` entry.
+6. Run `mise dot apply` and add a row to the [Skills](#skills) table.
 
 ### Frontmatter
 
