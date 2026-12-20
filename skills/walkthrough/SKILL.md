@@ -1,6 +1,6 @@
 ---
 name: walkthrough
-description: Walk the user through a task step by step. Agree on a high-level plan, then hand over 3-4 commands or steps at a time and verify each batch before moving on.
+description: Create a plan then go through it a few steps at a time.
 argument-hint: "task to walk through"
 user-invocable: true
 disable-model-invocation: true

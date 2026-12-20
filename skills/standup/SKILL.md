@@ -1,6 +1,6 @@
 ---
 name: standup
-description: Collect a daily standup update by asking about status, today's focus, needs, and blockers, then format it as Markdown with linked Jira issues. Use when preparing a standup or daily status update.
+description: Prepare a daily standup update in Markdown with linked Jira issues.
 ---
 
 # Standup update
