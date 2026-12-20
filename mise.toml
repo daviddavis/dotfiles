@@ -19,7 +19,6 @@
 "~/.pi/agent/extensions" = "pi/extensions"
 "~/.claude/skills/address"     = "skills/address"
 "~/.claude/skills/commit"      = "skills/commit"
-"~/.claude/skills/hunk-review" = "skills/hunk-review"
 "~/.claude/skills/review-pr"   = "skills/review-pr"
 "~/.claude/skills/standup"     = "skills/standup"
 "~/.claude/skills/walkthrough" = "skills/walkthrough"

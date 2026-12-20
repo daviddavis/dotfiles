@@ -25,7 +25,6 @@ should get their own top-level directories in the dotfiles repo alongside
 | --- | --- |
 | `address` | Evaluate and address feedback on a GitHub pull request. |
 | `commit` | Commit repository changes using the configured branch and message conventions. |
-| `hunk-review` | Drive a live [Hunk](https://hunk.dev) terminal diff review session. |
 | `review-pr` | Review a GitHub pull request for actionable defects and missing tests. |
 | `standup` | Collect a daily standup update and format Markdown with linked Jira issues. |
 | `walkthrough` | Plan a task, then guide the user through it a few verified steps at a time. |
