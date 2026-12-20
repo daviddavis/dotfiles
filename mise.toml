@@ -22,6 +22,7 @@
 "~/.claude/skills/hunk-review" = "skills/hunk-review"
 "~/.claude/skills/review-pr"   = "skills/review-pr"
 "~/.claude/skills/standup"     = "skills/standup"
+"~/.claude/skills/walkthrough" = "skills/walkthrough"
 
 [bootstrap.hooks]
 pre-dotfiles = "mkdir -p -m 700 ~/.ssh"

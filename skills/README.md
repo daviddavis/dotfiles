@@ -28,6 +28,7 @@ should get their own top-level directories in the dotfiles repo alongside
 | `hunk-review` | Drive a live [Hunk](https://hunk.dev) terminal diff review session. |
 | `review-pr` | Review a GitHub pull request for actionable defects and missing tests. |
 | `standup` | Collect a daily standup update and format Markdown with linked Jira issues. |
+| `walkthrough` | Plan a task, then guide the user through it a few verified steps at a time. |
 
 ## Installation
 
@@ -72,6 +73,6 @@ agents that do not support them.
 | `model` | Pins the skill to a particular model. |
 
 Use `disable-model-invocation: true` for skills that take an argument or
-perform a write, as `address`, `commit`, and `review-pr` do; the cost is that
-the agent will never reach for them on its own. Omit it for skills like
-`standup` that should be offered automatically.
+perform a write, as `address`, `commit`, `review-pr`, and `walkthrough` do;
+the cost is that the agent will never reach for them on its own. Omit it for
+skills like `standup` that should be offered automatically.
