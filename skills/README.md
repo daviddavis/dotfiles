@@ -27,7 +27,7 @@ should get their own top-level directories in the dotfiles repo alongside
 | `commit` | Commit repository changes using the configured branch and message conventions. |
 | `review-pr` | Review a GitHub pull request for actionable defects and missing tests. |
 | `standup` | Collect a daily standup update and format Markdown with linked Jira issues. |
-| `walkthrough` | Plan a task, then guide the user through it a few verified steps at a time. |
+| `walkthrough` | Plan a task, then guide the user through it one verified phase at a time. |
 
 ## Installation
 
