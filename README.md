@@ -107,3 +107,14 @@ any flags through:
 mise use-local jq@latest
 mise use-local --remove jq
 ```
+
+If mise doesn't automatically activate an existing Python `.venv`, add this to
+`mise.local.toml` in the project root:
+
+```toml
+[env]
+_.python.venv = ".venv"
+```
+
+Run `mise trust` if prompted. mise activates the environment when you enter the
+project and deactivates it when you leave.
