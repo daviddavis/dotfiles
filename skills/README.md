@@ -25,6 +25,7 @@ should get their own top-level directories in the dotfiles repo alongside
 | --- | --- |
 | `address` | Evaluate and address feedback on a GitHub pull request. |
 | `commit` | Commit repository changes using the configured branch and message conventions. |
+| `investigate` | Debug an issue read-only and report the root cause without fixing it. |
 | `review-pr` | Review a GitHub pull request for actionable defects and missing tests. |
 | `standup` | Collect a daily standup update and format Markdown with linked Jira issues. |
 | `walkthrough` | Plan a task, then guide the user through it one verified phase at a time. |
@@ -99,6 +100,6 @@ agents that do not support them.
 | `model` | Pins the skill to a particular model. |
 
 Use `disable-model-invocation: true` for skills that take an argument or
-perform a write, as `address`, `commit`, `review-pr`, and `walkthrough` do;
-the cost is that the agent will never reach for them on its own. Omit it for
-skills like `standup` that should be offered automatically.
+perform a write, as `address`, `commit`, `investigate`, `review-pr`, and
+`walkthrough` do; the cost is that the agent will never reach for them on its
+own. Omit it for skills like `standup` that should be offered automatically.
