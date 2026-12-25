@@ -19,7 +19,7 @@ ways to install mise.
 ### Fedora/RHEL/CentOS
 
 ```sh
-sudo dnf install -y zsh git tmux vim gcc make unzip
+sudo dnf install -y zsh git tmux vim gcc make unzip libatomic
 chsh -s /bin/zsh
 ```
 
